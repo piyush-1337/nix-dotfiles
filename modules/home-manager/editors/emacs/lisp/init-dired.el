@@ -11,8 +11,15 @@
   (delete-by-moving-to-trash t)
 
   :hook
-  (dired-mode . dired-hide-details-mode)
+  ;; (dired-mode . dired-hide-details-mode)
   (dired-mode . hl-line-mode))
+
+(with-eval-after-load 'dired
+  (evil-define-key 'normal dired-mode-map
+    (kbd "a") #'dired-create-empty-file
+    (kbd "A") #'dired-create-directory
+    (kbd "c") #'dired-do-copy
+    (kbd "r") #'dired-do-rename))
 
 (use-package nerd-icons-dired
   :hook
