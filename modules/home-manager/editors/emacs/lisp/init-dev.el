@@ -1,6 +1,8 @@
 ;;; init-dev.el -*- lexical-binding: t; -*-
 
 (use-package envrc
+  :custom
+  (envrc-async t)
   :hook (after-init . envrc-global-mode))
 
 (use-package project
