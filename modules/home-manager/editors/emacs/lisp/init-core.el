@@ -23,6 +23,16 @@
     (add-to-list 'recentf-exclude (recentf-expand-file-name no-littering-etc-directory))))
 
 (electric-pair-mode 1)
+(setq electric-pair-open-newline-between-pairs t)
+
+(add-to-list 'electric-indent-functions-without-reindent 'treesit-indent)
+(add-to-list 'electric-indent-functions-without-reindent 'c-indent-line)
+
+(setq-default electric-indent-chars '(?\n ?\}))
+
+(setq-default tab-always-indent nil)
+(setq tabify-regexp "^\t* [ \t]+")
+
 (global-auto-revert-mode 1)
 (setq global-auto-revert-non-file-buffers t)
 
@@ -51,7 +61,10 @@
       scroll-preserve-screen-position t
       auto-window-vscroll nil)
 
-(when (fboundp 'pixel-scroll-precision-mode)
-  (pixel-scroll-precision-mode 1))
+(use-package ultra-scroll
+  :init
+  (setq ultra-scroll-throttle-mode-line t)
+  :config
+  (ultra-scroll-mode 1))
 
 (provide 'init-core)
