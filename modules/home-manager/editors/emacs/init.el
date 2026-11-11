@@ -7,6 +7,7 @@
   (load custom-file :nomessage))
 
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/dev" user-emacs-directory))
 
 (setq package-user-dir (expand-file-name "emacs/elpa" (or (getenv "XDG_DATA_HOME") "~/.local/share")))
 
@@ -26,7 +27,8 @@
 (require 'init-completion)
 (require 'init-corfu)
 (require 'init-dev)
+(require 'init-lsp)
+(require 'init-git)
 (require 'init-tools)
 (require 'init-dired)
-(require 'init-git)
 (require 'init-org)

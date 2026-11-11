@@ -87,4 +87,55 @@
   (evil-escape-mode 1))
 
 
+;; Preserve cursor position when re-indenting with =
+(defun my/evil-indent-preserve-cursor-a (orig-fn &rest args)
+  "Preserve cursor position when indenting with =."
+  (save-excursion (apply orig-fn args)))
+(advice-add #'evil-indent :around #'my/evil-indent-preserve-cursor-a)
+
+;; Insert blank lines without leaving normal mode
+(defun my/evil-insert-newline-below (count)
+  "Insert COUNT blank line(s) below current line without leaving normal mode."
+  (interactive "p")
+  (dotimes (_ count)
+    (save-excursion (evil-insert-newline-below))))
+
+(defun my/evil-insert-newline-above (count)
+  "Insert COUNT blank line(s) above current line without leaving normal mode."
+  (interactive "p")
+  (dotimes (_ count)
+    (save-excursion (evil-insert-newline-above))))
+
+(define-key evil-normal-state-map (kbd "] SPC") #'my/evil-insert-newline-below)
+(define-key evil-normal-state-map (kbd "[ SPC") #'my/evil-insert-newline-above)
+
+;; Reselect last pasted region in visual mode
+(defun my/evil-reselect-paste ()
+  "Return to visual mode and reselect the last pasted region."
+  (interactive)
+  (when evil-last-paste
+    (cl-destructuring-bind (_ _ _ beg end &optional _) evil-last-paste
+      (evil-visual-make-selection
+       (save-excursion (goto-char beg) (point-marker))
+       end))))
+(define-key evil-normal-state-map "gp" #'my/evil-reselect-paste)
+
+;; Argument text objects: 'cia' (change inner argument), 'daa' (delete argument + comma)
+(use-package evil-args
+  :after evil
+  :config
+  (define-key evil-inner-text-objects-map "a" #'evil-inner-arg)
+  (define-key evil-outer-text-objects-map "a" #'evil-outer-arg)
+  (define-key evil-normal-state-map (kbd "]a") #'evil-forward-arg)
+  (define-key evil-normal-state-map (kbd "[a") #'evil-backward-arg)
+  (define-key evil-motion-state-map (kbd "]a") #'evil-forward-arg)
+  (define-key evil-motion-state-map (kbd "[a") #'evil-backward-arg))
+
+;; Indentation text objects: 'vii' (select at current indent), 'vai' (select current indent + header)
+(use-package evil-indent-plus
+  :after evil
+  :config
+  (evil-indent-plus-default-bindings))
+
+
 (provide 'init-evil)

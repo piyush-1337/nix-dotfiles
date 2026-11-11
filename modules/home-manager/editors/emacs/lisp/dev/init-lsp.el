@@ -1,0 +1,153 @@
+;;; init-lsp.el -*- lexical-binding: t; -*-
+
+(defvar my/eglot-servers
+  '((:modes (c-mode c-ts-mode c++-mode c++-ts-mode)
+            :command ("clangd" "-j=4" "--experimental-modules-support"))
+
+    (:modes cmake-ts-mode
+            :command ("neocmakelsp" "stdio"))
+
+    (:modes nix-mode
+            :command ("nixd"))
+
+    (:modes (rust-mode rust-ts-mode)))
+  "List of LSP server configurations for Eglot.")
+
+(use-package eglot
+  :ensure nil
+  :custom
+  (eglot-autoshutdown t)
+  (eglot-sync-connect 0)
+  (eglot-cache-session-completions nil)
+  (eglot-send-changes-idle-time 0.1)
+  :config
+  (setq eglot-events-buffer-config '(:size 0)
+        jit-lock-context-time 0.1)
+
+  (setq eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
+
+  ;; Register servers and auto-attach eglot-ensure to each mode's hook
+  (dolist (spec my/eglot-servers)
+    (let* ((modes (plist-get spec :modes))
+           (command (plist-get spec :command))
+           (mode-list (if (listp modes) modes (list modes))))
+      (when command
+        (add-to-list 'eglot-server-programs (cons modes command)))
+      (dolist (mode mode-list)
+        (add-hook (intern (format "%s-hook" mode)) #'eglot-ensure)))))
+
+;; Defer server shutdown by 3s to prevent churn during rapid buffer switching
+(defvar my/eglot-defer-shutdown-timer-alist nil
+  "Alist mapping live Eglot servers to deferred shutdown timers.")
+
+(defun my/eglot-deferred-shutdown-a (orig-fn server &rest args)
+  "Defer killing LSP server for 3 seconds to avoid restart churn across buffer switches."
+  (when-let ((timer (alist-get server my/eglot-defer-shutdown-timer-alist)))
+    (cancel-timer timer)
+    (setq my/eglot-defer-shutdown-timer-alist (assq-delete-all server my/eglot-defer-shutdown-timer-alist)))
+  (let ((timer (run-at-time 3 nil
+                            (lambda (s)
+                              (setq my/eglot-defer-shutdown-timer-alist
+                                    (assq-delete-all s my/eglot-defer-shutdown-timer-alist))
+                              (when (and (jsonrpc-running-p s)
+                                         (null (eglot--managed-buffers s)))
+                                (apply orig-fn s args)))
+                            server)))
+    (push (cons server timer) my/eglot-defer-shutdown-timer-alist)))
+
+(advice-add #'eglot-shutdown :around #'my/eglot-deferred-shutdown-a)
+
+;; Workspace symbol navigation with Consult
+(use-package consult-eglot
+  :after (consult eglot)
+  :bind (:map eglot-mode-map
+              ([remap xref-find-apropos] . consult-eglot-symbols)))
+
+;; Completion & Cape integration
+(with-eval-after-load 'cape
+  (advice-add #'eglot-completion-at-point :around #'cape-wrap-buster)
+  (advice-add #'eglot-completion-at-point :around #'cape-wrap-noninterruptible))
+
+(add-hook 'eglot-managed-mode-hook
+          (lambda ()
+            (setq-local completion-at-point-functions
+                        (list #'eglot-completion-at-point
+                              #'cape-file))
+            (setq-local eldoc-documentation-functions
+                        (cons #'eglot-signature-eldoc-function
+                              (remove #'eglot-signature-eldoc-function eldoc-documentation-functions)))))
+
+;; ElDoc & Hover Documentation
+(defun my/eldoc-message-command-p-a (orig-fn command)
+  "Allow ElDoc messages during insert mode and for Evil/electric commands."
+  (or (and (bound-and-true-p evil-mode)
+           (evil-insert-state-p))
+      (and (symbolp command)
+           (let ((name (symbol-name command)))
+             (or (string-prefix-p "evil-" name)
+                 (string-prefix-p "c-electric-" name))))
+      (funcall orig-fn command)))
+
+(with-eval-after-load 'eldoc
+  (advice-add #'eldoc--message-command-p :around #'my/eldoc-message-command-p-a)
+  (eldoc-add-command-completions "evil-"))
+
+(with-eval-after-load 'corfu
+  (advice-remove #'eldoc-display-message-no-interference-p #'corfu--eldoc-advice))
+
+(defun my/eldoc-doc-buffer-focus-a (&optional interactive)
+  "Focus the ElDoc documentation window when opened interactively."
+  (when interactive
+    (when-let* ((win (and (bound-and-true-p eldoc--doc-buffer)
+                          (buffer-live-p eldoc--doc-buffer)
+                          (get-buffer-window eldoc--doc-buffer))))
+      (select-window win))))
+
+(advice-add #'eldoc-doc-buffer :after #'my/eldoc-doc-buffer-focus-a)
+
+(defun my/eldoc-doc-and-focus ()
+  "Open ElDoc documentation and jump focus directly into that window."
+  (interactive)
+  (eldoc-print-current-symbol-info)
+  (eldoc-doc-buffer t)
+  (when-let* ((win (and (bound-and-true-p eldoc--doc-buffer)
+                        (buffer-live-p eldoc--doc-buffer)
+                        (get-buffer-window eldoc--doc-buffer))))
+    (select-window win)))
+
+(evil-define-key 'normal 'global (kbd "K") #'my/eldoc-doc-and-focus)
+(with-eval-after-load 'eglot
+  (evil-define-key 'normal eglot-mode-map (kbd "K") #'my/eldoc-doc-and-focus))
+(with-eval-after-load 'evil-collection-eglot
+  (evil-collection-define-key 'normal 'eglot-mode-map (kbd "K") #'my/eldoc-doc-and-focus))
+
+;; Code action helper
+(defun my/eglot-code-actions-always-prompt ()
+  "Show the code actions menu even if there is only one candidate."
+  (interactive)
+  (let ((eglot--suggestion-overlay nil))
+    (call-interactively #'eglot-code-actions)))
+
+;; Auto-connect Eglot when async direnv finishes
+(with-eval-after-load 'envrc
+  (defun my/envrc-connect-eglot-a (status)
+    "Auto-connect Eglot when direnv completes in the background."
+    (when (eq status 'success)
+      (dolist (buf (envrc--mode-buffers))
+        (when (string= default-directory (buffer-local-value 'envrc--env-dir buf))
+          (with-current-buffer buf
+            (if (bound-and-true-p eglot--managed-mode)
+                (eglot-reconnect (eglot-current-server))
+              (when (and buffer-file-name (derived-mode-p 'prog-mode))
+                (condition-case nil
+                    (apply #'eglot--connect (eglot--guess-contact))
+                  (error nil)))))))))
+  (advice-add #'envrc--direnv-set-status :after #'my/envrc-connect-eglot-a))
+
+;; Evil LSP Keybindings
+(evil-define-key '(normal visual motion) 'global
+  (kbd "<leader> c a") #'my/eglot-code-actions-always-prompt
+  (kbd "<leader> c s") #'consult-eglot-symbols
+  (kbd "<leader> r n") #'eglot-rename)
+
+(provide 'init-lsp)
