@@ -34,7 +34,37 @@
 
     (kbd "<leader> p p") #'project-switch-project
     (kbd "<leader> p f") #'project-find-file
-    (kbd "<leader> p d") #'project-dired))
+    (kbd "<leader> p d") #'project-dired
+
+    (kbd "<leader> w")   evil-window-map)
+
+  (define-key evil-window-map (kbd "d") #'evil-window-delete)
+  (define-key evil-window-map (kbd "m") #'delete-other-windows)
+  (define-key evil-window-map (kbd "u") #'winner-undo)
+  (define-key evil-window-map (kbd "U") #'winner-redo)
+
+  (defvar-keymap evil-window-resize-repeat-map
+    :doc "Repeat map for window resizing."
+    ">" #'evil-window-increase-width
+    "<" #'evil-window-decrease-width
+    "+" #'evil-window-increase-height
+    "-" #'evil-window-decrease-height
+    "=" #'balance-windows
+    "_" #'evil-window-set-height
+    "|" #'evil-window-set-width)
+
+  (dolist (cmd '(evil-window-increase-width
+                 evil-window-decrease-width
+                 evil-window-increase-height
+                 evil-window-decrease-height
+                 balance-windows
+                 evil-window-set-height
+                 evil-window-set-width))
+    (put cmd 'repeat-map 'evil-window-resize-repeat-map))
+
+  (with-eval-after-load 'winner
+    (keymap-set winner-repeat-map "u" #'winner-undo)
+    (keymap-set winner-repeat-map "U" #'winner-redo)))
 
 
 (use-package evil-collection
