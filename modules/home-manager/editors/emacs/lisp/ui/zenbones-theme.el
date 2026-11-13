@@ -25,6 +25,7 @@
       (string        "#868C91") ; Strings
       (delimiter     "#7A7A7A") ; Brackets / punctuation
       (inlay-fg      "#6E6763") ; Inlay hint text
+      (symbol-hl     "#55392C") ; LSP reference / symbol highlight (ColorColumn)
 
       ;; Diagnostic & Diff Accents
       (rose          "#DE6E7C") ; Error / Deletion
@@ -207,7 +208,7 @@
    ;; =========================================================================
    ;; LSP / Eglot (Symbol Highlights & Inlay Hints)
    ;; =========================================================================
-   `(eglot-highlight-symbol-face ((,class (:inherit nil :weight normal :underline nil))))
+   `(eglot-highlight-symbol-face ((,class (:background ,symbol-hl :weight normal :underline nil))))
    `(eglot-inlay-hint-face ((,class (:foreground ,inlay-fg :background ,bg-line :height 0.85)))))
 
   ;; Terminal palette integration

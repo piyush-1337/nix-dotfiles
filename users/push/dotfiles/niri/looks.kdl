@@ -75,6 +75,7 @@ window-rule {
 
 window-rule {
     match app-id="^kitty$"
+    match app-id="^emacs$"
 
     background-effect {
         blur true
