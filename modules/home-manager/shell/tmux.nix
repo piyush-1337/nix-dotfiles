@@ -78,6 +78,9 @@
       # Hide status bar
       bind b set-option -g status
 
+      # Kill current session safely (avoids upstream tmux 3.8 choose-tree crash #5728)
+      bind X confirm-before -p "Kill current session #S? (y/n)" kill-session
+
       # Swap windows left/right
       bind -n M-S-Left swap-window -t -1 \; previous-window
       bind -n M-S-Right swap-window -t +1 \; next-window
@@ -105,13 +108,16 @@
       set -g status-justify centre
       set -g status-style "bg=''${bg}"
       set -g window-status-format "#[fg=''${default_fg},bg=default] #I:#W"
-      set -g window-status-current-format "#[fg=''${active_window_fg},bold,bg=default]  #[underscore]#I:#W"
+      set -g window-status-current-style "default"
+      set -g window-status-current-format "#[fg=''${active_window_fg},bold,bg=default,nounderscore]  #I:#W"
       set -g window-status-last-style "fg=''${default_fg},bg=default"
       set -g message-command-style "bg=default,fg=''${default_fg}"
       set -g message-style "bg=default,fg=''${default_fg}"
       set -g mode-style "bg=''${session_selection_bg},fg=''${session_selection_fg}"
       set -g pane-active-border-style "fg=''${active_pane_border},bg=default"
       set -g pane-border-style "fg=brightblack,bg=default"
+      set -g popup-style "bg=default,fg=''${default_fg}"
+      set -g popup-border-style "bg=default,fg=''${active_pane_border}"
 
       # Resurrect settings
       # set -g @resurrect-capture-pane-contents 'on'

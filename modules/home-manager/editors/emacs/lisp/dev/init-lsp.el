@@ -25,8 +25,7 @@
         jit-lock-context-time 0.1)
 
   (setq eglot-ignored-server-capabilities
-        '(:documentOnTypeFormattingProvider
-          :documentHighlightProvider))
+        '(:documentOnTypeFormattingProvider))
 
   ;; Register servers and auto-attach eglot-ensure to each mode's hook
   (dolist (spec my/eglot-servers)
@@ -108,14 +107,13 @@
 (advice-add #'eldoc-doc-buffer :after #'my/eldoc-doc-buffer-focus-a)
 
 (defun my/eldoc-doc-and-focus ()
-  "Open ElDoc documentation and jump focus directly into that window."
+  "Open ElDoc documentation for symbol at point and jump focus directly into that window.
+If already inside the documentation window, close it and return."
   (interactive)
-  (eldoc-print-current-symbol-info)
-  (eldoc-doc-buffer t)
-  (when-let* ((win (and (bound-and-true-p eldoc--doc-buffer)
-                        (buffer-live-p eldoc--doc-buffer)
-                        (get-buffer-window eldoc--doc-buffer))))
-    (select-window win)))
+  (if (and (bound-and-true-p eldoc--doc-buffer)
+           (eq (current-buffer) eldoc--doc-buffer))
+      (quit-window)
+    (eldoc-print-current-symbol-info t)))
 
 (evil-define-key 'normal 'global (kbd "K") #'my/eldoc-doc-and-focus)
 (with-eval-after-load 'eglot
