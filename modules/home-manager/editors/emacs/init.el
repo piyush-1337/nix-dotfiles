@@ -8,6 +8,7 @@
 
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/dev" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/ui" user-emacs-directory))
 
 (setq package-user-dir (expand-file-name "emacs/elpa" (or (getenv "XDG_DATA_HOME") "~/.local/share")))
 

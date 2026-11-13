@@ -50,7 +50,10 @@
 
 (setq eldoc-idle-delay 0.05
       eldoc-echo-area-use-multiline-p nil
-      eldoc-echo-area-display-truncation-message nil)
+      eldoc-echo-area-display-truncation-message nil
+      resize-mini-windows nil
+      max-mini-window-height 1)
+(setq-default eldoc-display-functions '(eldoc-display-in-echo-area))
 (setq read-process-output-max (* 1024 1024))
 
 (setq scroll-step 1

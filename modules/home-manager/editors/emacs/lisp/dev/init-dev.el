@@ -47,7 +47,6 @@
   (markdown-enable-math t)
   (markdown-list-indent-width 2)
   :config
-  (set-face-attribute 'markdown-code-face nil :background "#1a1a20" :extend t)
   (evil-define-key 'normal markdown-mode-map
     (kbd "<leader> m h") #'markdown-toggle-markup-hiding
     (kbd "<leader> m i") #'markdown-toggle-inline-images)
