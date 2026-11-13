@@ -29,6 +29,11 @@
   (flymake-suppress-zero-counters t))
 
 ;; Language Modes
+(add-hook 'lisp-data-mode-hook
+          (lambda ()
+            (font-lock-add-keywords nil
+              '(("(\\|)\\|\\[\\|\\]" 0 'font-lock-bracket-face)))))
+
 (use-package nix-mode
   :mode "\\.nix\\'")
 
@@ -54,7 +59,9 @@
     (kbd "<leader> m h") #'markdown-toggle-markup-hiding
     (kbd "<leader> m i") #'markdown-toggle-inline-images))
 
-;; C / C++ Tree-sitter Configuration
+;; Tree-sitter Language Configuration
+(setq treesit-font-lock-level 4)
+(add-to-list 'major-mode-remap-alist '(rust-mode . rust-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c-or-c++-mode . c-or-c++-ts-mode))

@@ -23,7 +23,7 @@
       (type          "#A1938C") ; Types / classes
       (constant      "#868C91") ; Constants / numbers
       (string        "#868C91") ; Strings
-      (delimiter     "#7A7A7A") ; Brackets / punctuation
+      (delimiter     "#867A74") ; Brackets / punctuation
       (inlay-fg      "#6E6763") ; Inlay hint text
       (symbol-hl     "#55392C") ; LSP reference / symbol highlight (ColorColumn)
 
@@ -104,23 +104,32 @@
    `(font-lock-builtin-face ((,class (:foreground ,fg :weight bold))))
    `(font-lock-preprocessor-face ((,class (:foreground ,fg :weight bold))))
    `(font-lock-function-name-face ((,class (:foreground ,fg))))
+   `(font-lock-function-call-face ((,class (:foreground ,fg))))
    `(font-lock-variable-name-face ((,class (:foreground ,fg-dim))))
+   `(font-lock-variable-use-face ((,class (:foreground ,fg-dim))))
+   `(font-lock-property-name-face ((,class (:foreground ,fg-dim))))
+   `(font-lock-property-use-face ((,class (:foreground ,fg-dim))))
    `(font-lock-type-face ((,class (:foreground ,type))))
    `(font-lock-delimiter-face ((,class (:foreground ,delimiter))))
    `(font-lock-bracket-face ((,class (:foreground ,delimiter))))
    `(font-lock-punctuation-face ((,class (:foreground ,delimiter))))
-   `(font-lock-operator-face ((,class (:foreground ,fg))))
+   `(font-lock-misc-punctuation-face ((,class (:foreground ,delimiter))))
+   `(font-lock-operator-face ((,class (:foreground ,fg :weight bold))))
+   `(font-lock-escape-face ((,class (:foreground ,fg-dim :weight bold))))
    `(font-lock-negation-char-face ((,class (:foreground ,rose :weight bold))))
    `(font-lock-warning-face ((,class (:foreground ,wood :weight bold))))
    `(font-lock-regexp-grouping-backslash ((,class (:foreground ,blossom :weight bold))))
    `(font-lock-regexp-grouping-construct ((,class (:foreground ,blossom :weight bold))))
 
    ;; =========================================================================
-   ;; Search & Navigation
+   ;; Search & Delimiter Matching
    ;; =========================================================================
    `(isearch ((,class (:foreground ,bg :background ,search-inc :weight bold))))
    `(isearch-fail ((,class (:foreground ,rose :weight bold))))
    `(lazy-highlight ((,class (:foreground ,fg :background ,search-bg))))
+   `(show-paren-match ((,class (:foreground ,type :background ,symbol-hl :weight bold))))
+   `(show-paren-match-expression ((,class (:background ,bg-line))))
+   `(show-paren-mismatch ((,class (:foreground ,rose :background ,rose-bg :weight bold))))
 
    ;; =========================================================================
    ;; Autocomplete Popup (Corfu)
@@ -206,10 +215,44 @@
    `(org-table ((,class (:foreground ,type))))
 
    ;; =========================================================================
-   ;; LSP / Eglot (Symbol Highlights & Inlay Hints)
+   ;; LSP / Eglot (Symbol Highlights, Inlay Hints & Semantic Tokens)
    ;; =========================================================================
    `(eglot-highlight-symbol-face ((,class (:background ,symbol-hl :weight normal :underline nil))))
-   `(eglot-inlay-hint-face ((,class (:foreground ,inlay-fg :background ,bg-line :height 0.85)))))
+   `(eglot-inlay-hint-face ((,class (:foreground ,inlay-fg :background ,bg-line :height 0.85))))
+   `(eglot-semantic-struct ((,class (:foreground ,type))))
+   `(eglot-semantic-class ((,class (:foreground ,type))))
+   `(eglot-semantic-type ((,class (:foreground ,type))))
+   `(eglot-semantic-typeParameter ((,class (:foreground ,type))))
+   `(eglot-semantic-builtinType ((,class (:foreground ,type))))
+   `(eglot-semantic-typeAlias ((,class (:foreground ,type))))
+   `(eglot-semantic-enum ((,class (:foreground ,type))))
+   `(eglot-semantic-enumMember ((,class (:foreground ,constant :weight bold))))
+   `(eglot-semantic-namespace ((,class (:foreground ,constant :slant italic))))
+   `(eglot-semantic-boolean ((,class (:foreground ,constant :weight bold))))
+   `(eglot-semantic-lifetime ((,class (:foreground ,constant :slant italic))))
+   `(eglot-semantic-selfKeyword ((,class (:foreground ,constant :slant italic))))
+   `(eglot-semantic-selfTypeKeyword ((,class (:foreground ,type))))
+   `(eglot-semantic-parenthesis ((,class (:foreground ,delimiter))))
+   `(eglot-semantic-bracket ((,class (:foreground ,delimiter))))
+   `(eglot-semantic-brace ((,class (:foreground ,delimiter))))
+   `(eglot-semantic-punctuation ((,class (:foreground ,delimiter))))
+   `(eglot-semantic-property ((,class (:foreground ,fg-dim))))
+   `(eglot-semantic-variable ((,class (:foreground ,fg-dim))))
+   `(eglot-semantic-parameter ((,class (:foreground ,fg-dim))))
+   `(eglot-semantic-function ((,class (:foreground ,fg))))
+   `(eglot-semantic-method ((,class (:foreground ,fg))))
+   `(eglot-semantic-macro ((,class (:foreground ,fg :weight bold))))
+   `(eglot-semantic-keyword ((,class (:foreground ,fg :weight bold))))
+   `(eglot-semantic-operator ((,class (:foreground ,fg :weight bold))))
+   `(eglot-semantic-decorator ((,class (:foreground ,fg :weight bold))))
+
+   ;; Semantic token modifiers: do not override underlying token colors with function-name / builtin faces
+   `(eglot-semantic-declaration ((,class (:inherit nil))))
+   `(eglot-semantic-definition ((,class (:inherit nil))))
+   `(eglot-semantic-defaultLibrary ((,class (:inherit nil))))
+   `(eglot-semantic-readonly ((,class (:inherit nil))))
+   `(eglot-semantic-static ((,class (:inherit nil))))
+   `(eglot-semantic-modification ((,class (:inherit nil)))))
 
   ;; Terminal palette integration
   (custom-theme-set-variables
