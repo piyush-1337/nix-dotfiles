@@ -20,12 +20,18 @@
   (eglot-sync-connect 0)
   (eglot-cache-session-completions nil)
   (eglot-send-changes-idle-time 0.1)
+  (eglot-code-action-indications nil)
   :config
   (setq eglot-events-buffer-config '(:size 0)
         jit-lock-context-time 0.1)
 
   (setq eglot-ignored-server-capabilities
         '(:documentOnTypeFormattingProvider))
+
+  ;; Configure rust-analyzer to run clippy for diagnostics
+  (setq-default eglot-workspace-configuration
+                '(:rust-analyzer
+                  (:check (:command "clippy"))))
 
   ;; Register servers and auto-attach eglot-ensure to each mode's hook
   (dolist (spec my/eglot-servers)
