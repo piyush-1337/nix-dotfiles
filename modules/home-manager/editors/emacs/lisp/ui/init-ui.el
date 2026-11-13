@@ -13,28 +13,12 @@
 
 (use-package nerd-icons)
 
-(setq modus-themes-common-palette-overrides
-      '((bg-mode-line-active bg-dim)
-        (border-mode-line-active bg-dim)
-        (bg-mode-line-inactive bg-main)
-        (border-mode-line-inactive bg-main)))
+(add-to-list 'custom-theme-load-path (expand-file-name "lisp/ui" user-emacs-directory))
 
-;; (use-package dracula-theme
-;;   :config
-;;   (load-theme 'dracula t))
-
-
-(load-theme 'modus-vivendi t)
-
-;; (use-package doom-themes
-;;   :config
-;;   (setq doom-themes-enable-bold t
-;; 	doom-themes-enable-italic t)
-;;   (load-theme 'doom-one t))
+(load-theme 'zenbones t)
 
 (setq display-buffer-alist
-      `(;; Bottom drawer popups: 30% height, never overwrite main code windows
-        ("\\`\\*\\(compilation\\|Help\\|Messages\\|Warnings\\|xref\\|eldoc.*\\)\\*.*"
+      `(("\\`\\*\\(compilation\\|Help\\|Messages\\|Warnings\\|xref\\|eldoc.*\\)\\*.*"
          (display-buffer-reuse-mode-window display-buffer-at-bottom)
          (window-height . 0.3)
          (dedicated . t)

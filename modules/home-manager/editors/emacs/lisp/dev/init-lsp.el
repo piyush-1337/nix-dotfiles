@@ -24,7 +24,9 @@
   (setq eglot-events-buffer-config '(:size 0)
         jit-lock-context-time 0.1)
 
-  (setq eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
+  (setq eglot-ignored-server-capabilities
+        '(:documentOnTypeFormattingProvider
+          :documentHighlightProvider))
 
   ;; Register servers and auto-attach eglot-ensure to each mode's hook
   (dolist (spec my/eglot-servers)
