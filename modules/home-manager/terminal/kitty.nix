@@ -10,6 +10,7 @@
       bold_font = "auto";
       italic_font = "auto";
       bold_italic_font = "auto";
+      disable_ligatures = "always";
       remember_window_size = "no";
       initial_window_width = 950;
       initial_window_height = 500;

@@ -16,13 +16,20 @@
   :init
   (global-corfu-mode 1)
   :config
+  (add-to-list 'corfu--frame-parameters '(alpha-background . 80))
   (corfu-popupinfo-mode 1)
   (setq corfu-popupinfo-delay '(0.25 . 0.1)))
 
 (use-package nerd-icons-corfu
   :after corfu
   :config
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+  (defun my/corfu-margin-formatter (_)
+    (when-let* ((kindfunc (plist-get completion-extra-properties :company-kind)))
+      (lambda (cand)
+        (when-let* ((kind (funcall kindfunc cand))
+                    (glyph (nerd-icons-corfu--get-by-kind kind cand)))
+          (concat glyph " ")))))
+  (add-to-list 'corfu-margin-formatters #'my/corfu-margin-formatter))
 
 (use-package cape
   :init
