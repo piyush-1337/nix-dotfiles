@@ -11,10 +11,10 @@
       (fg-muted      "#6E6763") ; Comments / muted stone
       (fg-subtle     "#4E4E4E") ; Faint text / line endings
       (bg-line       "#121212") ; Neutral subtle cursor line
-      (bg-selection  "#2B3036") ; Neutral selection
-      (bg-float      "#161616") ; Neutral floating menus (Corfu)
-      (bg-float-sel  "#262626") ; Neutral popup selection
-      (border-float  "#3E3E3E") ; Neutral popup borders
+      (bg-selection  "#5E6266") ; Neutral selection
+      (bg-float      "#22201F") ; Floating menus (Corfu)
+      (bg-float-sel  "#383330") ; Popup selection
+      (border-float  "#554D48") ; Popup borders
       (border-win    "#242424") ; Neutral window dividers
       (modeline-bg   "#1C1C1C") ; Neutral active modeline
       (modeline-nc   "#121212") ; Neutral inactive modeline
@@ -25,7 +25,7 @@
       (string        "#868C91") ; Strings
       (delimiter     "#867A74") ; Brackets / punctuation
       (inlay-fg      "#6E6763") ; Inlay hint text
-      (symbol-hl     "#55392C") ; LSP reference / symbol highlight (ColorColumn)
+      (symbol-hl     "#835844") ; LSP reference / symbol highlight (ColorColumn)
 
       ;; Diagnostic & Diff Accents
       (rose          "#DE6E7C") ; Error / Deletion
@@ -74,6 +74,7 @@
    `(success ((,class (:foreground ,leaf :weight bold))))
    `(escape-glyph ((,class (:foreground ,wood))))
    `(homoglyph ((,class (:foreground ,wood))))
+   `(help-key-binding ((,class (:inherit nil :foreground ,type :background ,bg-float-sel :box nil :weight bold))))
 
    ;; =========================================================================
    ;; Modeline
@@ -98,7 +99,7 @@
    `(font-lock-doc-face ((,class (:foreground ,fg-muted :slant italic))))
    `(font-lock-string-face ((,class (:foreground ,string :slant italic))))
    `(font-lock-doc-markup-face ((,class (:foreground ,type :slant italic))))
-   `(font-lock-constant-face ((,class (:foreground ,constant :slant italic))))
+   `(font-lock-constant-face ((,class (:foreground ,fg :slant italic))))
    `(font-lock-number-face ((,class (:foreground ,constant))))
    `(font-lock-keyword-face ((,class (:foreground ,fg :weight bold))))
    `(font-lock-builtin-face ((,class (:foreground ,fg :weight bold))))
@@ -135,7 +136,7 @@
    ;; Autocomplete Popup (Corfu)
    ;; =========================================================================
    `(corfu-default ((,class (:background ,bg-float :foreground ,fg))))
-   `(corfu-current ((,class (:background ,bg-float-sel :foreground ,fg :weight bold))))
+   `(corfu-current ((,class (:background ,bg-float-sel :foreground ,fg))))
    `(corfu-border ((,class (:background ,border-float))))
    `(corfu-bar ((,class (:background ,border-win))))
    `(corfu-annotations ((,class (:foreground ,fg-muted :slant italic))))
@@ -228,7 +229,7 @@
    `(eglot-semantic-enum ((,class (:foreground ,type))))
    `(eglot-semantic-enumMember ((,class (:foreground ,constant :weight bold))))
    `(eglot-semantic-namespace ((,class (:foreground ,constant :slant italic))))
-   `(eglot-semantic-boolean ((,class (:foreground ,constant :weight bold))))
+   `(eglot-semantic-boolean ((,class (:foreground ,fg :slant italic))))
    `(eglot-semantic-lifetime ((,class (:foreground ,constant :slant italic))))
    `(eglot-semantic-selfKeyword ((,class (:foreground ,constant :slant italic))))
    `(eglot-semantic-selfTypeKeyword ((,class (:foreground ,type))))

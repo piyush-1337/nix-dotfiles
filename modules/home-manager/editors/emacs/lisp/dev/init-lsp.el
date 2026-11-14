@@ -1,16 +1,17 @@
 ;;; init-lsp.el -*- lexical-binding: t; -*-
 
 (defvar my/eglot-servers
-  '((:modes (c-mode c-ts-mode c++-mode c++-ts-mode)
-            :command ("clangd" "-j=4" "--experimental-modules-support"))
+  '(
+    (:modes (c-mode c-ts-mode c++-mode c++-ts-mode)
+            :command ("clice" "serve"))
 
-    (:modes cmake-ts-mode
-            :command ("neocmakelsp" "stdio"))
+    (:modes cmake-ts-mode :command ("neocmakelsp" "stdio"))
 
-    (:modes nix-mode
-            :command ("nixd"))
+    (:modes nix-mode :command ("nixd"))
 
-    (:modes (rust-mode rust-ts-mode)))
+    (:modes (rust-mode rust-ts-mode))
+
+    (:modes (verilog-mode) :command ("verible-verilog-ls")))
   "List of LSP server configurations for Eglot.")
 
 (use-package eglot
@@ -21,6 +22,7 @@
   (eglot-cache-session-completions nil)
   (eglot-send-changes-idle-time 0.1)
   (eglot-code-action-indications nil)
+  (eglot-inlay-hints-mode 1)
   :config
   (setq eglot-events-buffer-config '(:size 0)
         jit-lock-context-time 0.1)
@@ -121,11 +123,10 @@ If already inside the documentation window, close it and return."
       (quit-window)
     (eldoc-print-current-symbol-info t)))
 
-(evil-define-key 'normal 'global (kbd "K") #'my/eldoc-doc-and-focus)
 (with-eval-after-load 'eglot
-  (evil-define-key 'normal eglot-mode-map (kbd "K") #'my/eldoc-doc-and-focus))
-(with-eval-after-load 'evil-collection-eglot
-  (evil-collection-define-key 'normal 'eglot-mode-map (kbd "K") #'my/eldoc-doc-and-focus))
+  (evil-define-key 'normal eglot-mode-map
+    (kbd "K")  #'my/eldoc-doc-and-focus
+    (kbd "gy") #'eglot-find-typeDefinition))
 
 ;; Code action helper
 (defun my/eglot-code-actions-always-prompt ()

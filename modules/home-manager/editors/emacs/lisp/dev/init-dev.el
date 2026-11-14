@@ -2,7 +2,7 @@
 
 (use-package envrc
   :custom
-  (envrc-async 1)
+  (envrc-async t)
   :hook (after-init . envrc-global-mode)
   :config
   ;; Activate envrc early before major mode hooks run
@@ -32,7 +32,7 @@
 (add-hook 'lisp-data-mode-hook
           (lambda ()
             (font-lock-add-keywords nil
-              '(("(\\|)\\|\\[\\|\\]" 0 'font-lock-bracket-face)))))
+                                    '(("(\\|)\\|\\[\\|\\]" 0 'font-lock-bracket-face)))))
 
 (use-package nix-mode
   :mode "\\.nix\\'")

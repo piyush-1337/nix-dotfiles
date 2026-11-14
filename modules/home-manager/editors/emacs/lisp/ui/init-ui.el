@@ -5,11 +5,12 @@
 (scroll-bar-mode -1)
 (setq ring-bell-function 'ignore)
 
-(set-face-attribute 'default nil :family "Iosevka Nerd Font Mono" :height 160)
-(add-to-list 'default-frame-alist '(font . "Iosevka Nerd Font Mono-16"))
+(set-face-attribute 'default nil :family "Iosevka Nerd Font" :height 160)
+(add-to-list 'default-frame-alist '(font . "Iosevka Nerd Font-16"))
+(setq-default line-spacing 0.12)
 
-(set-frame-parameter nil 'alpha-background 65)
-(add-to-list 'default-frame-alist '(alpha-background . 65))
+(set-frame-parameter nil 'alpha-background 45)
+(add-to-list 'default-frame-alist '(alpha-background . 45))
 
 (use-package nerd-icons)
 

@@ -1,9 +1,12 @@
 ;;; init-git.el -*- lexical-binding: t; -*-
 
+(autoload 'my/git-hunk-picker "git-hunk-picker" nil t)
+
 (use-package diff-hl
   :custom
   (diff-hl-flydiff-delay 0.1)
   (diff-hl-update-async t)
+  (diff-hl-dired-extra-indicators nil)
   :init
   (global-diff-hl-mode 1)
   (diff-hl-flydiff-mode 1)
@@ -14,6 +17,13 @@
    (evil-insert-state-exit . diff-hl-flydiff-update))
 
   :config
+  (with-eval-after-load 'diff-hl-dired
+    (advice-add 'diff-hl-dired-update :after
+                (lambda (&rest _)
+                  (when (buffer-live-p diff-hl-dired-process-buffer)
+                    (let ((proc (get-buffer-process diff-hl-dired-process-buffer)))
+                      (when proc (set-process-query-on-exit-flag proc nil)))))))
+
   (evil-define-key '(normal visual motion) 'global
     "]c"                 #'diff-hl-next-hunk
     "[c"                 #'diff-hl-previous-hunk
@@ -41,7 +51,7 @@
   :init
   (evil-define-key '(normal visual motion) 'global
     (kbd "<leader> g g") #'majutsu
-    (kbd "<leader> g d") #'majutsu-diff-dwim
+    (kbd "<leader> g d") #'my/git-hunk-picker
     (kbd "<leader> g c") #'majutsu-describe
     (kbd "<leader> g n") #'majutsu-new
     (kbd "<leader> g l") #'majutsu-log
