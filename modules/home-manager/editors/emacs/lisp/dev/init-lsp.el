@@ -1,8 +1,7 @@
 ;;; init-lsp.el -*- lexical-binding: t; -*-
 
 (defvar my/eglot-servers
-  '(
-    (:modes (c-mode c-ts-mode c++-mode c++-ts-mode)
+  '((:modes (c-mode c-ts-mode c++-mode c++-ts-mode)
             :command ("clice" "serve"))
 
     (:modes cmake-ts-mode :command ("neocmakelsp" "stdio"))
@@ -11,7 +10,7 @@
 
     (:modes (rust-mode rust-ts-mode))
 
-    (:modes (verilog-mode) :command ("verible-verilog-ls")))
+    (:modes (verilog-mode verilog-ts-mode) :command ("slang-server")))
   "List of LSP server configurations for Eglot.")
 
 (use-package eglot
@@ -73,18 +72,35 @@
               ([remap xref-find-apropos] . consult-eglot-symbols)))
 
 ;; Completion & Cape integration
-(with-eval-after-load 'cape
-  (advice-add #'eglot-completion-at-point :around #'cape-wrap-buster)
-  (advice-add #'eglot-completion-at-point :around #'cape-wrap-noninterruptible))
+(with-eval-after-load 'eglot
+  (when (require 'cape nil t)
+    (advice-add #'eglot-completion-at-point :around #'cape-wrap-buster)
+    (advice-add #'eglot-completion-at-point :around #'cape-wrap-noninterruptible)
+    (advice-add #'eglot-completion-at-point :around #'cape-wrap-nonexclusive)))
 
-(add-hook 'eglot-managed-mode-hook
-          (lambda ()
-            (setq-local completion-at-point-functions
-                        (list #'eglot-completion-at-point
-                              #'cape-file))
-            (setq-local eldoc-documentation-functions
-                        (cons #'eglot-signature-eldoc-function
-                              (remove #'eglot-signature-eldoc-function eldoc-documentation-functions)))))
+(defun my/eglot-managed-setup ()
+  "Configure CAPFs and signature ElDoc for Eglot-managed buffers."
+  (when (bound-and-true-p eglot--managed-mode)
+    (let* ((mode-capfs (cl-remove-if
+                        (lambda (fn)
+                          (or (not (symbolp fn))
+                              (memq fn '(eglot-completion-at-point
+                                         yasnippet-capf
+                                         cape-file
+                                         cape-dabbrev
+                                         tags-completion-at-point-function
+                                         t))))
+                        completion-at-point-functions))
+           (eglot-capf (if (and (require 'cape nil t) (fboundp 'yasnippet-capf))
+                           (cape-capf-super #'eglot-completion-at-point #'yasnippet-capf)
+                         #'eglot-completion-at-point)))
+      (setq-local completion-at-point-functions
+                  `(,eglot-capf ,@mode-capfs cape-file)))
+    (setq-local eldoc-documentation-functions
+                (cons #'eglot-signature-eldoc-function
+                      (remove #'eglot-signature-eldoc-function eldoc-documentation-functions)))))
+
+(add-hook 'eglot-managed-mode-hook #'my/eglot-managed-setup)
 
 ;; ElDoc & Hover Documentation
 (defun my/eldoc-message-command-p-a (orig-fn command)

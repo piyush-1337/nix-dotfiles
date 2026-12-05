@@ -48,4 +48,63 @@
   :bind (("C-x b" . consult-buffer)
 	 ("M-y" . consult-yank-pop)))
 
+(defun my/project-find-file (&optional include-all)
+  "Find a file in the current project with live Consult preview."
+  (interactive "P")
+  (require 'consult)
+  (require 'project)
+  (let* ((pr (project-current t))
+         (root (project-root pr))
+         (default-directory root)
+         (prefix (expand-file-name root))
+         (files (if include-all
+                    (project--files-in-directory
+                     root (mapcar (lambda (d) (concat d "/")) vc-directory-exclusion-list))
+                  (project-files pr)))
+         (rel-files (mapcar (lambda (f)
+                              (if (string-prefix-p prefix f)
+                                  (substring f (length prefix))
+                                (file-relative-name f prefix)))
+                            files)))
+    (consult--read
+     rel-files
+     :prompt (format "Find file in %s: " (abbreviate-file-name root))
+     :require-match t
+     :category 'project-file
+     :state (consult--file-state)
+     :history 'my/project-find-file-history)))
+
+(defun my/embark-export-write ()
+  "Export current completion candidates, switching to writable mode when supported."
+  (interactive)
+  (require 'embark)
+  (let* ((type (plist-get (embark--maybe-transform-candidates) :type))
+         (mode-fn (pcase type
+                    ('consult-grep (require 'wgrep) #'wgrep-change-to-wgrep-mode)
+                    ('file #'wdired-change-to-wdired-mode)
+                    ('consult-location #'occur-edit-mode)
+                    ('consult-xref #'xref-change-to-xref-edit-mode))))
+    (dlet ((embark-after-export-hook
+            (if mode-fn
+                (append embark-after-export-hook (list mode-fn))
+              embark-after-export-hook)))
+      (embark-export))))
+
+(use-package embark
+  :bind (("C-;" . embark-act)
+	 ("C-h B" . embark-bindings)
+	 :map minibuffer-local-map
+	 ("C-c C-e" . my/embark-export-write)
+	 ("C-c C-o" . embark-collect)))
+
+(use-package embark-consult
+  :after (embark consult)
+  :demand t
+  :hook
+  (embark-collect-mode . consult-preview-at-point-mode))
+
+(use-package wgrep
+  :custom
+  (wgrep-auto-save-buffer t))
+
 (provide 'init-completion)

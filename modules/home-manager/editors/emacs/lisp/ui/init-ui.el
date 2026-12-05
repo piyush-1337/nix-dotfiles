@@ -9,10 +9,12 @@
 (add-to-list 'default-frame-alist '(font . "Iosevka Nerd Font-16"))
 (setq-default line-spacing 0.12)
 
-(set-frame-parameter nil 'alpha-background 45)
-(add-to-list 'default-frame-alist '(alpha-background . 45))
+(set-frame-parameter nil 'alpha-background 100)
+(add-to-list 'default-frame-alist '(alpha-background . 100))
 
-(use-package nerd-icons)
+(use-package nerd-icons
+  :custom
+  (nerd-icons-font-family "Iosevka Nerd Font Mono"))
 
 (add-to-list 'custom-theme-load-path (expand-file-name "lisp/ui" user-emacs-directory))
 
