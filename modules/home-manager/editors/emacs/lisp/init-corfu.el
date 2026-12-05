@@ -38,6 +38,14 @@
 
 (use-package yasnippet
   :config
+  (add-to-list 'yas-snippet-dirs (expand-file-name "snippets" user-emacs-directory))
+  ;; Expand snippets only via Corfu (`yasnippet-capf'), not bare TAB outside a popup
+  (define-key yas-minor-mode-map (kbd "TAB") nil)
   (yas-global-mode 1))
+
+(use-package yasnippet-capf
+  :after (yasnippet cape)
+  :init
+  (add-to-list 'completion-at-point-functions #'yasnippet-capf))
 
 (provide 'init-corfu)

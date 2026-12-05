@@ -13,13 +13,6 @@
   (define-key evil-motion-state-map (kbd "H") #'evil-first-non-blank)
   (define-key evil-motion-state-map (kbd "L") #'evil-end-of-line)
 
-  (evil-define-key 'normal 'global "gcc" #'comment-line)
-  (evil-define-key 'visual 'global "gc"
-    (lambda ()
-      (interactive)
-      (call-interactively #'comment-line)
-      (evil-normal-state)))
-
   (define-key evil-normal-state-map (kbd "C-s") #'save-buffer)
   (define-key evil-insert-state-map (kbd "C-s") #'save-buffer)
   (define-key evil-visual-state-map (kbd "C-s") #'save-buffer)
@@ -27,13 +20,13 @@
 
   (evil-set-leader '(normal visual motion) (kbd "SPC"))
   (evil-define-key '(normal visual motion) 'global
-    (kbd "<leader> SPC") #'project-find-file
+    (kbd "<leader> SPC") #'my/project-find-file
     (kbd "<leader> ,")   #'consult-buffer
     (kbd "<leader> s b") #'consult-line
     (kbd "<leader> s g") #'consult-ripgrep
 
     (kbd "<leader> p p") #'project-switch-project
-    (kbd "<leader> p f") #'project-find-file
+    (kbd "<leader> p f") #'my/project-find-file
     (kbd "<leader> p d") #'project-dired
 
     (kbd "<leader> w")   evil-window-map)
@@ -120,6 +113,41 @@
        end))))
 (define-key evil-normal-state-map "gp" #'my/evil-reselect-paste)
 
+;; Move visually selected lines up/down, re-indent, and keep selection
+(defun my/evil-move-lines (n)
+  "Move selected lines by N (down if > 0, up if < 0), re-indent, and keep selection."
+  (let* ((beg (save-excursion (goto-char evil-visual-beginning) (line-beginning-position)))
+         (end (save-excursion (goto-char evil-visual-end)
+                              (if (and (> (point) beg) (bolp))
+                                  (point)
+                                (line-beginning-position 2))))
+         (max-line (count-lines (point-min) (point-max)))
+         (target (if (> n 0)
+                     (+ (line-number-at-pos (1- end)) n)
+                   (+ (line-number-at-pos beg) n -1))))
+    (when (<= 0 target max-line)
+      (evil-with-single-undo
+        (evil-move beg end target)
+        (save-excursion
+          (indent-region evil-visual-mark
+                         (progn (goto-char evil-visual-point) (line-end-position))))
+        (evil-visual-make-selection evil-visual-mark evil-visual-point 'line)))))
+
+(evil-define-command my/evil-move-lines-down (count)
+  "Move visually selected lines down COUNT lines."
+  :keep-visual t
+  (interactive "<c>")
+  (my/evil-move-lines (or count 1)))
+
+(evil-define-command my/evil-move-lines-up (count)
+  "Move visually selected lines up COUNT lines."
+  :keep-visual t
+  (interactive "<c>")
+  (my/evil-move-lines (- (or count 1))))
+
+(define-key evil-visual-state-map "J" #'my/evil-move-lines-down)
+(define-key evil-visual-state-map "K" #'my/evil-move-lines-up)
+
 ;; Argument text objects: 'cia' (change inner argument), 'daa' (delete argument + comma)
 (use-package evil-args
   :after evil
@@ -136,6 +164,13 @@
   :after evil
   :config
   (evil-indent-plus-default-bindings))
+
+(use-package evil-commentary
+  :after evil
+  :config
+  ;; Keep 'gy' unbound here so Eglot's type-definition binding stays active
+  (define-key (evil-get-auxiliary-keymap evil-commentary-mode-map 'normal) (kbd "gy") nil t)
+  (evil-commentary-mode 1))
 
 
 (provide 'init-evil)

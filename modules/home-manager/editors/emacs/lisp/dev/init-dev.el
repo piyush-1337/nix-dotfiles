@@ -40,6 +40,9 @@
 (use-package rust-mode
   :mode "\\.rs\\'")
 
+(use-package kdl-mode
+  :mode "\\.kdl\\'")
+
 (use-package markdown-mode
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode)
@@ -58,6 +61,19 @@
   (evil-define-key 'normal gfm-mode-map
     (kbd "<leader> m h") #'markdown-toggle-markup-hiding
     (kbd "<leader> m i") #'markdown-toggle-inline-images))
+
+(use-package verilog-ts-mode
+  :init
+  (add-to-list 'major-mode-remap-alist '(verilog-mode . verilog-ts-mode))
+  :custom
+  (verilog-auto-newline nil)
+  :hook
+  (verilog-ts-mode . (lambda () (setq-local indent-tabs-mode nil)))
+  :config
+  ;; Replace verilog-mode's legacy electric bindings so treesit/electric-indent handles them
+  (dolist (key '(";" ":" "`"))
+    (define-key verilog-ts-mode-map key #'self-insert-command))
+  (define-key verilog-ts-mode-map (kbd "RET") #'newline))
 
 ;; Tree-sitter Language Configuration
 (setq treesit-font-lock-level 4)
@@ -95,6 +111,12 @@
 
 (use-package apheleia
   :config
+  (setf (alist-get 'slang-format apheleia-formatters)
+        '("slang-format" "--assume-filename"
+          (or (apheleia-formatters-local-buffer-file-name)
+              (apheleia-formatters-mode-extension) ".sv")))
+  (setf (alist-get 'verilog-mode apheleia-mode-alist) 'slang-format)
+  (setf (alist-get 'verilog-ts-mode apheleia-mode-alist) 'slang-format)
   (apheleia-global-mode 1))
 
 (evil-define-key '(normal visual motion) 'global

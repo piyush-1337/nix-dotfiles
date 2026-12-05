@@ -25,7 +25,7 @@
       (string        "#868C91") ; Strings
       (delimiter     "#867A74") ; Brackets / punctuation
       (inlay-fg      "#6E6763") ; Inlay hint text
-      (symbol-hl     "#835844") ; LSP reference / symbol highlight (ColorColumn)
+      (symbol-hl     "#282828") ; Subtle neutral background for LSP references
 
       ;; Diagnostic & Diff Accents
       (rose          "#DE6E7C") ; Error / Deletion
