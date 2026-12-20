@@ -13,7 +13,8 @@
 
   :hook
   ((dired-mode . diff-hl-dired-mode)
-   (majutsu-refresh-buffer-hook . diff-hl-update)
+   (magit-pre-refresh . diff-hl-magit-pre-refresh)
+   (magit-post-refresh . diff-hl-magit-post-refresh)
    (evil-insert-state-exit . diff-hl-flydiff-update))
 
   :config
@@ -30,39 +31,13 @@
     (kbd "<leader> g p") #'diff-hl-show-hunk
     (kbd "<leader> g R") #'diff-hl-revert-hunk))
 
-(use-package majutsu
-  :vc (:url "https://github.com/0WD0/majutsu")
-  :commands (majutsu
-             majutsu-diff-dwim
-             majutsu-log
-             majutsu-describe
-             majutsu-new
-             majutsu-bookmark
-             majutsu-squash
-             majutsu-rebase
-             majutsu-undo
-             majutsu-evolog
-             majutsu-git-push
-             majutsu-git-fetch)
+(use-package magit
   :custom
-  (magit-section-initial-visibility-alist '((jj-file . hide)
-                                           (file . hide)
-                                           (stashes . hide)))
+  (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
+  (magit-bury-buffer-function #'magit-restore-window-configuration)
   :init
   (evil-define-key '(normal visual motion) 'global
-    (kbd "<leader> g g") #'majutsu
-    (kbd "<leader> g d") #'my/git-hunk-picker
-    (kbd "<leader> g c") #'majutsu-describe
-    (kbd "<leader> g n") #'majutsu-new
-    (kbd "<leader> g l") #'majutsu-log
-    (kbd "<leader> g b") #'majutsu-bookmark
-    (kbd "<leader> g s") #'majutsu-squash
-    (kbd "<leader> g r") #'majutsu-rebase
-    (kbd "<leader> g u") #'majutsu-undo
-    (kbd "<leader> g e") #'majutsu-evolog
-    (kbd "<leader> g P") #'majutsu-git-push
-    (kbd "<leader> g F") #'majutsu-git-fetch)
-  :config
-  (majutsu-evil-setup))
+    (kbd "<leader> g g") #'magit-status
+    (kbd "<leader> g d") #'my/git-hunk-picker))
 
 (provide 'init-git)

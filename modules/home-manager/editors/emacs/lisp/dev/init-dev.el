@@ -3,6 +3,8 @@
 (use-package envrc
   :custom
   (envrc-async t)
+  ;; Shell commands inherit the caller's environment before their output mode starts.
+  (envrc-global-modes '((not shell-command-mode) t))
   :hook (after-init . envrc-global-mode)
   :config
   ;; Activate envrc early before major mode hooks run
@@ -104,6 +106,22 @@
 ;; Compilation Buffer Settings
 (setq compilation-scroll-output t
       compilation-always-kill t)
+
+(use-package casebook
+  :vc (:url "https://github.com/piyush-1337/casebook.el")
+  :demand t
+  :custom
+  (casebook-case-directory ".test")
+  (casebook-input-pattern "{stem}_input{id}.txt")
+  (casebook-output-pattern "{stem}_output{id}.txt")
+  (casebook-executable-pattern "/tmp/sol_{stem}")
+  (casebook-compiler-flags '("-std=c++23" "-O2" "-Wall" "-Wextra" "-Wconversion" "-DLOCAL"))
+  :config
+  (evil-define-key '(normal visual motion) 'global
+    (kbd "<leader> t r") #'casebook-run
+    (kbd "<leader> t a") #'casebook-add-case
+    (kbd "<leader> t e") #'casebook-edit-case
+    (kbd "<leader> r t") #'casebook-receive))
 
 ;; Indentation & Formatting
 (use-package dtrt-indent
