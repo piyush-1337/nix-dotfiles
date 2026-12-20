@@ -18,10 +18,20 @@
 
 (add-to-list 'custom-theme-load-path (expand-file-name "lisp/ui" user-emacs-directory))
 
-(load-theme 'zenbones t)
+(load-theme 'koda-dark t)
+
+(defun my/documentation-or-warnings-buffer-p (buffer _action)
+  "Match the ElDoc or standard warnings buffer, both of which use special-mode."
+  (let ((buf (get-buffer buffer)))
+    (and buf (or (eq buf (bound-and-true-p eldoc--doc-buffer))
+                 (eq buf (get-buffer "*Warnings*"))))))
 
 (setq display-buffer-alist
-      `(("\\`\\*\\(compilation\\|Help\\|Messages\\|Warnings\\|xref\\|eldoc.*\\)\\*.*"
+      '(((major-mode . shell-command-mode)
+         nil (body-function . select-window))
+        ((or (derived-mode help-mode compilation-mode messages-buffer-mode xref--xref-buffer-mode)
+             (category . warning)
+             my/documentation-or-warnings-buffer-p)
          (display-buffer-reuse-mode-window display-buffer-at-bottom)
          (window-height . 0.3)
          (dedicated . t)

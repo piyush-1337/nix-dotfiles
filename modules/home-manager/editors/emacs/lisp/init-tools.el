@@ -16,6 +16,11 @@
     (kbd "<leader> t t") #'vterm
     (kbd "<leader> p t") #'my/project-vterm))
 
+(evil-define-key '(normal visual motion) 'global
+  (kbd "<leader> s h")   #'project-async-shell-command)
+
+(evil-set-initial-state 'shell-command-mode 'normal)
+(evil-define-key 'normal shell-command-mode-map (kbd "q") #'quit-window)
 
 (define-key evil-motion-state-map (kbd "C-h") #'evil-window-left)
 (define-key evil-motion-state-map (kbd "C-j") #'evil-window-down)

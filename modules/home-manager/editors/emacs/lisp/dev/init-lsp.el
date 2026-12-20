@@ -95,7 +95,7 @@
                            (cape-capf-super #'eglot-completion-at-point #'yasnippet-capf)
                          #'eglot-completion-at-point)))
       (setq-local completion-at-point-functions
-                  `(,eglot-capf ,@mode-capfs cape-file)))
+                  `(cape-file ,eglot-capf ,@mode-capfs)))
     (setq-local eldoc-documentation-functions
                 (cons #'eglot-signature-eldoc-function
                       (remove #'eglot-signature-eldoc-function eldoc-documentation-functions)))))

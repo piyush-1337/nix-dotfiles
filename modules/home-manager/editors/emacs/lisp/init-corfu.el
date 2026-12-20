@@ -33,8 +33,8 @@
 
 (use-package cape
   :init
-  (add-to-list 'completion-at-point-functions #'cape-file)
-  (add-to-list 'completion-at-point-functions #'cape-dabbrev))
+  (add-hook 'completion-at-point-functions #'cape-file -20)
+  (add-hook 'completion-at-point-functions #'cape-dabbrev))
 
 (use-package yasnippet
   :config
@@ -46,6 +46,6 @@
 (use-package yasnippet-capf
   :after (yasnippet cape)
   :init
-  (add-to-list 'completion-at-point-functions #'yasnippet-capf))
+  (add-hook 'completion-at-point-functions #'yasnippet-capf -10))
 
 (provide 'init-corfu)
