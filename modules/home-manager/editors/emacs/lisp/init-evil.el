@@ -178,5 +178,34 @@
   (global-evil-mc-mode 1)
   (add-to-list 'evil-mc-incompatible-minor-modes 'evil-escape-mode))
 
+(use-package evil-surround
+  :after evil
+  :config
+  (global-evil-surround-mode 1))
+
+(use-package evil-traces
+  :after evil
+  :config
+  (evil-traces-mode 1))
+
+(use-package evil-goggles
+  :after evil
+  :custom
+  (evil-goggles-duration 0.1)
+  (evil-goggles-pulse nil)
+  (evil-goggles-enable-delete nil)
+  (evil-goggles-enable-change nil)
+  :config
+  (evil-goggles-mode 1))
+
+(use-package evil-numbers
+  :after evil
+  :config
+  (define-key evil-normal-state-map (kbd "g=") #'evil-numbers/inc-at-pt)
+  (define-key evil-normal-state-map (kbd "g-") #'evil-numbers/dec-at-pt)
+  (define-key evil-visual-state-map (kbd "g=") #'evil-numbers/inc-at-pt-incremental)
+  (define-key evil-visual-state-map (kbd "g-") #'evil-numbers/dec-at-pt-incremental)
+  (define-key evil-visual-state-map (kbd "g+") #'evil-numbers/inc-at-pt))
+
 
 (provide 'init-evil)
