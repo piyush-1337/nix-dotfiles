@@ -99,9 +99,25 @@
              ((dired-directory) :foreground ,emphasis)
              ((dired-symlink) :foreground ,info)
              ((org-document-title org-level-1 org-level-2 org-level-3 org-level-4
-                                  org-level-5 org-level-6 org-level-7 org-level-8 markdown-header-face
-                                  magit-section-heading) :foreground ,emphasis :weight bold)
-             ((org-code org-verbatim markdown-inline-code-face) :foreground ,gold)))
+                                  org-level-5 org-level-6 org-level-7 org-level-8 markdown-header-face)
+              :foreground ,emphasis :weight bold)
+             ((org-code org-verbatim markdown-inline-code-face) :foreground ,gold)
+
+             ;; Magit
+             ((magit-section-heading magit-section-heading-selection) :foreground ,gold :weight bold)
+             ((magit-section-highlight magit-diff-file-heading-highlight magit-diff-context-highlight)
+              :background ,line)
+             ((magit-diff-file-heading) :foreground ,sage :weight semi-bold)
+             ((magit-diff-hunk-heading) :foreground ,fg :background ,line)
+             ((magit-diff-hunk-heading-highlight) :foreground ,emphasis :background ,dim)
+             ((magit-diff-context) :foreground ,keyword)
+             ((magit-diffstat-added) :foreground ,green)
+             ((magit-diffstat-removed) :foreground ,red)
+             ((magit-hash magit-log-date) :foreground ,comment)
+             ((magit-log-graph) :foreground ,dim)
+             ((magit-log-author magit-branch-remote magit-branch-remote-head) :foreground ,sage)
+             ((magit-branch-local magit-branch-current magit-head) :foreground ,info)
+             ((magit-tag) :foreground ,gold)))
     (dolist (face (car row))
       (custom-theme-set-faces 'koda-dark `(,face ((t ,(cdr row))))))))
 
