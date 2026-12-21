@@ -172,5 +172,11 @@
   (define-key (evil-get-auxiliary-keymap evil-commentary-mode-map 'normal) (kbd "gy") nil t)
   (evil-commentary-mode 1))
 
+(use-package evil-mc
+  :after evil
+  :config
+  (global-evil-mc-mode 1)
+  (add-to-list 'evil-mc-incompatible-minor-modes 'evil-escape-mode))
+
 
 (provide 'init-evil)
