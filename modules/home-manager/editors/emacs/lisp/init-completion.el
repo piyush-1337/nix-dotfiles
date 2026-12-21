@@ -40,6 +40,12 @@
   :init
   (marginalia-mode 1))
 
+(use-package nerd-icons-completion
+  :after marginalia
+  :config
+  (nerd-icons-completion-mode 1)
+  (nerd-icons-completion-marginalia-setup))
+
 (use-package consult
   :custom
   (consult-async-min-input 2)

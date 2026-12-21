@@ -50,7 +50,7 @@
 
 (defun my/eglot-deferred-shutdown-a (orig-fn server &rest args)
   "Defer killing LSP server for 3 seconds to avoid restart churn across buffer switches."
-  (when-let ((timer (alist-get server my/eglot-defer-shutdown-timer-alist)))
+  (when-let* ((timer (alist-get server my/eglot-defer-shutdown-timer-alist)))
     (cancel-timer timer)
     (setq my/eglot-defer-shutdown-timer-alist (assq-delete-all server my/eglot-defer-shutdown-timer-alist)))
   (let ((timer (run-at-time 3 nil
