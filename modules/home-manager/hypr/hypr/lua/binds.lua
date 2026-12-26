@@ -19,7 +19,17 @@ hl.bind("Print", hl.dsp.exec_cmd("interactive-screenshot"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprctl activewindow | grep pid | tr -d 'pid:' | xargs kill"))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-hl.bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mod .. " + M", function()
+  local w = hl.get_active_window()
+  local m = hl.get_active_monitor()
+  if not w or not m then return end
+  if w.fullscreen == 1 then
+    hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized" }))
+    return
+  end
+  local mon_w = m.width / (m.scale or 1)
+  hl.dispatch(hl.dsp.layout(w.size.x >= mon_w * 0.9 and "colresize 0.5" or "colresize 1.0"))
+end)
 hl.bind(mod .. " + T", hl.dsp.window.float())
 hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd("hyprctl dispatch workspaceopt allfloat"))
 hl.bind(mod .. " + H", hl.dsp.layout("focus l"))
