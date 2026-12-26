@@ -10,6 +10,8 @@
 
     (:modes (rust-mode rust-ts-mode))
 
+    (:modes (lua-mode lua-ts-mode))
+
     (:modes (verilog-mode verilog-ts-mode) :command ("slang-server")))
   "List of LSP server configurations for Eglot.")
 
@@ -42,7 +44,14 @@
       (when command
         (add-to-list 'eglot-server-programs (cons modes command)))
       (dolist (mode mode-list)
-        (add-hook (intern (format "%s-hook" mode)) #'eglot-ensure)))))
+        (add-hook (intern (format "%s-hook" mode)) #'eglot-ensure))))
+
+  ;; Allow subproject markers (e.g. .luarc.json) to scope Eglot without changing project.el roots
+  (defun my/eglot-project-root (dir)
+    (when (bound-and-true-p eglot-lsp-context)
+      (when-let* ((root (locate-dominating-file dir ".luarc.json")))
+        (cons 'transient root))))
+  (add-hook 'project-find-functions #'my/eglot-project-root))
 
 ;; Defer server shutdown by 3s to prevent churn during rapid buffer switching
 (defvar my/eglot-defer-shutdown-timer-alist nil

@@ -23,5 +23,8 @@
     ./apps/git.nix
     ./terminal/kitty.nix
     ./editors/emacs.nix
+    ./hypr/hyprland.nix
+    ./hypr/hypridle.nix
+    ./hypr/hyprlock.nix
   ];
 }

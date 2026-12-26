@@ -2,10 +2,10 @@ local theme = require("lua.theme")
 
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = 10,
-    border_size = 1,
-    layout = "dwindle",
+    gaps_in = 3,
+    gaps_out = 5,
+    border_size = 0,
+    layout = "scrolling",
     resize_on_border = true,
     col = {
       active_border = theme.surface,
@@ -14,9 +14,9 @@ hl.config({
   },
 
   decoration = {
-    rounding = 10,
+    rounding = 16,
     active_opacity = 1.0,
-    inactive_opacity = 0.9,
+    inactive_opacity = 1.0,
     fullscreen_opacity = 1.0,
     blur = {
       enabled = true,
@@ -44,6 +44,18 @@ hl.config({
     new_status = "master",
   },
 
+  scrolling = {
+    fullscreen_on_one_column = true,
+    column_width = 0.5,
+    focus_fit_method = 1,
+    follow_focus = 1,
+    follow_min_visible = 0.4,
+    explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+    direction = "right",
+    wrap_focus = false,
+    wrap_swapcol = false,
+  },
+
   misc = {
     force_default_wallpaper = 0,
     disable_hyprland_logo = true,
@@ -58,5 +70,5 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "default
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "overshot", style = "slide" })
 hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "liner" })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "loop" })
-hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "overshot" })
