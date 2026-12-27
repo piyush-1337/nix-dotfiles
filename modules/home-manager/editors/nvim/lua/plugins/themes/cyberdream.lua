@@ -1,15 +1,15 @@
-require("cyberdream").setup({
-    -- Enable transparent background
-    transparent = true,
+require('cyberdream').setup {
+  -- Enable transparent background
+  transparent = true,
 
-    -- Enable italics comments
-    italic_comments = true,
+  -- Enable italics comments
+  italic_comments = true,
 
-    -- Replace all fillchars with ' ' for the ultimate clean look
-    hide_fillchars = false,
+  -- Replace all fillchars with ' ' for the ultimate clean look
+  hide_fillchars = false,
 
-    -- Modern borderless telescope theme
-    borderless_telescope = true,
-})
+  -- Modern borderless telescope theme
+  borderless_telescope = true,
+}
 
-vim.cmd("colorscheme cyberdream")
+vim.cmd 'colorscheme cyberdream'

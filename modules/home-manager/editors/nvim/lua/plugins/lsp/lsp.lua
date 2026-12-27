@@ -135,7 +135,7 @@ do
         '--function-arg-placeholders',
         '--malloc-trim',
         -- "--query-driver=**",
-        "--experimental-modules-support",
+        '--experimental-modules-support',
       },
       filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
       root_markers = { 'compile_commands.json', '.git' },
@@ -180,7 +180,7 @@ do
       filetypes = { 'kotlin', 'kts' },
       root_markers = { 'settings.gradle.kts', 'build.gradle.kts', 'pom.xml', '.git' },
       init_options = {
-        storagePath = vim.fn.stdpath('data') .. '/kls_storage',
+        storagePath = vim.fn.stdpath 'data' .. '/kls_storage',
       },
     },
   }

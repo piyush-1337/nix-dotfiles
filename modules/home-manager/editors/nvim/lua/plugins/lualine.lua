@@ -79,8 +79,8 @@ do
     cond = hide_in_width,
   }
 
-  local custom_theme = require('lualine.themes.auto')
-  
+  local custom_theme = require 'lualine.themes.auto'
+
   for _, mode in pairs(custom_theme) do
     if mode.c then
       mode.c.bg = 'NONE'

@@ -64,14 +64,14 @@ do
 
   -- Keymaps
   -- local opts = { noremap = true, silent = true, desc = 'Go to Buffer' }
-  vim.keymap.set("n", "<Tab>", "<Cmd>BufferLineCycleNext<CR>", {})
-  vim.keymap.set("n", "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", {})
-  
-  -- Move buffers left and right
-  vim.keymap.set("n", "<leader>>", "<Cmd>BufferLineMoveNext<CR>", { noremap = true, silent = true, desc = "Move buffer right" })
-  vim.keymap.set("n", "<leader><", "<Cmd>BufferLineMovePrev<CR>", { noremap = true, silent = true, desc = "Move buffer left" })
+  vim.keymap.set('n', '<Tab>', '<Cmd>BufferLineCycleNext<CR>', {})
+  vim.keymap.set('n', '<S-Tab>', '<Cmd>BufferLineCyclePrev<CR>', {})
 
-  vim.keymap.set("n", "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", { noremap = true, silent = true, desc = "Move buffer left" })
+  -- Move buffers left and right
+  vim.keymap.set('n', '<leader>>', '<Cmd>BufferLineMoveNext<CR>', { noremap = true, silent = true, desc = 'Move buffer right' })
+  vim.keymap.set('n', '<leader><', '<Cmd>BufferLineMovePrev<CR>', { noremap = true, silent = true, desc = 'Move buffer left' })
+
+  vim.keymap.set('n', '<leader>bp', '<Cmd>BufferLineTogglePin<CR>', { noremap = true, silent = true, desc = 'Move buffer left' })
 
   vim.keymap.set('n', '<leader>1', "<cmd>lua require('bufferline').go_to_buffer(1)<CR>", opts)
   vim.keymap.set('n', '<leader>2', "<cmd>lua require('bufferline').go_to_buffer(2)<CR>", opts)

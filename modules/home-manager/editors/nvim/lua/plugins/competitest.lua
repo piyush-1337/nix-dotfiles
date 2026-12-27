@@ -3,8 +3,8 @@ require('competitest').setup {
   testcases_directory = '.test',
 
   compile_command = {
-    cpp = { 
-      exec = 'g++', 
+    cpp = {
+      exec = 'g++',
       args = {
         '-std=c++23',
         '-O2',
@@ -14,11 +14,10 @@ require('competitest').setup {
         '-DLOCAL',
         '$(FNAME)',
         '-o',
-        '$(FNOEXT)'
-      } 
+        '$(FNOEXT)',
+      },
     },
   },
-  
 }
 
 vim.api.nvim_set_keymap('n', '<leader>ta', ':CompetiTest add_testcase<CR>', { noremap = true, silent = true, desc = 'Add Testcase' })
