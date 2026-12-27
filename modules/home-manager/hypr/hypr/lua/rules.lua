@@ -3,11 +3,11 @@ hl.window_rule({ match = { title = "^Chromium$" }, tile = true })
 hl.window_rule({
   name = "blueman-manager",
   match = {
-    initial_class = ".blueman-manager-wrapped",
+    initial_class = "blueman-manager",
     initial_title = "Bluetooth Devices",
   },
   float = true,
-  size = "800 600",
+  size = "1200 800",
   center = true,
 })
 

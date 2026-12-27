@@ -133,6 +133,8 @@
         '("slang-format" "--assume-filename"
           (or (apheleia-formatters-local-buffer-file-name)
               (apheleia-formatters-mode-extension) ".sv")))
+  (setf (alist-get 'stylua apheleia-formatters)
+        '("stylua" "--search-parent-directories" "-"))
   (setf (alist-get 'verilog-mode apheleia-mode-alist) 'slang-format)
   (setf (alist-get 'verilog-ts-mode apheleia-mode-alist) 'slang-format)
   (apheleia-global-mode 1))
